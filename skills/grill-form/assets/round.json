@@ -1,0 +1,33 @@
+{
+  "title": "Round 1 — Organizing a library",
+  "blocks": [
+    "Imagine saving a type specimen for two different projects. Let's decide how you would find it again.",
+    {
+      "type": "question", "id": "membership", "number": 1,
+      "prompt": "Can the same reference live in two collections?",
+      "blocks": [
+        "You annotate it in one project. When you open the other project, should you see those notes?",
+        {"type": "choices", "options": [
+          {"id": "move", "label": "A. Move the reference between collections"},
+          {"id": "copy", "label": "B. Keep independent copies"},
+          {"id": "link", "label": "C. Share one reference across collections"}
+        ]},
+        "I'd pick **C** so edits stay in sync and you only have to fix a broken link once."
+      ]
+    },
+    {
+      "type": "question", "id": "nesting", "number": 2,
+      "prompt": "How deep should collections go?",
+      "blocks": [
+        "```text\nProjects\n└── Website redesign\n    ├── Typography\n    └── Layout\n```",
+        {"type": "choices", "minWidth": 200, "options": ["Flat list", "Two levels", "Unlimited nesting"]},
+        {"type": "notes", "label": "Where would this break down for you?"}
+      ]
+    },
+    {"type": "divider"},
+    {"type": "columns", "blocks": [
+      {"type": "choices", "id": "sidebar", "prompt": "What belongs in the sidebar?", "selection": "multiple", "options": ["Collections", "Sources", "Tags"]},
+      {"type": "notes", "id": "gaps", "prompt": "What have we missed?"}
+    ]}
+  ]
+}

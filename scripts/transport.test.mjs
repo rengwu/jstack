@@ -124,3 +124,49 @@ test('an image larger than the old 5 MiB cap is accepted within the advertised f
   assert.equal(saved.attachments[0].blob.size,bytes.length);
   assert.throws(()=>snapshot(spec,answers,{...limits,artifactBytes:bytes.length-1}),/file limit/);
 });
+
+test('composed controls bind to one answer in reading order across nested layout', async () => {
+  const spec = normalizeSpec({title: 'Review', blocks: [
+    'Start here.', {type: 'visual', html: '<p>Example</p>'},
+    {type: 'columns', blocks: [
+      {type: 'question', id: 'scope', prompt: 'Scope?', blocks: [
+        {type: 'notes', label: 'Why?'},
+        {type: 'stack', blocks: [
+          {type: 'choices', selection: 'multiple', options: ['A', 'B'], other: true},
+          'I recommend **B**.', {type: 'preview', html: '<p>Demo</p>', minWidth: 960}
+        ]}
+      ]},
+      {type: 'choices', id: 'timing', prompt: 'When?', options: ['Now', 'Later']}
+    ]},
+    {type: 'divider'}, {type: 'notes', id: 'more', prompt: 'Anything else?'}
+  ]});
+  assert.deepEqual(spec.questions.map(q => q.id), ['scope', 'timing', 'more']);
+  assert.equal(spec.questions[0].preview.minWidth, 960);
+  const answers = spec.questions.map(q => ({questionId: q.id, choiceIds: []}));
+  answers[0] = {...answers[0], choiceIds: ['other', 'option1'], notes: 'Plus C', states: {main: {size: 20}}};
+  const saved = snapshot(spec, answers, limits, true);
+  const restored = await restoreDraft(saved.data, [], spec);
+  assert.deepEqual(snapshot(spec, restored, limits, true).data, saved.data);
+  assert.deepEqual(restored[0].choices, ['A', 'Something else']);
+  assert.equal(restored[1].status, 'untouched');
+  answers[1].choiceIds = ['other'];
+  assert.throws(() => snapshot(spec, answers, limits), /Invalid choices/);
+  answers[1].choiceIds = [];
+  answers[1].notes = 'No visible editor';
+  assert.throws(() => snapshot(spec, answers, limits), /Unexpected notes/);
+});
+
+test('malformed blocks cannot hide controls or produce an unusable questionnaire', () => {
+  const notes = {type: 'notes'}, question = {type: 'question', prompt: 'Explain', blocks: [notes]};
+  const bad = (blocks, error) => assert.throws(() => normalizeSpec({title: 'Bad', blocks}), error);
+  bad(['Intro only'], /at least one question/);
+  bad([{type: 'unknown'}], /Unknown block/);
+  bad([{type: 'choices', prompt: 'Choose', options: ['A'], other: true}], /needs a notes block/);
+  bad([{...question, blocks: [notes, {type: 'columns', blocks: [notes]}]}], /separate question/);
+  bad([{...question, blocks: [question]}], /cannot contain/);
+  bad([{...question, blocks: ['Only text']}], /needs choices/);
+  bad([{...question, selection: 'multiple'}], /Unexpected selection/);
+  bad([{type: 'visual', html: 'Example', minWidth: -1}, question], /minWidth/);
+  bad([{type: 'columns', blocks: [question, {...question, id: 'q1'}]}], /Duplicate question/);
+  assert.throws(() => normalizeSpec({title: 'Bad', blocks: [question], questions: []}), /either/);
+});

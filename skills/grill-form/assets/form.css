@@ -1,2 +1,28 @@
-header{overflow-wrap:anywhere}header h2{font-size:var(--ui-subhead-size);line-height:1.4;margin:0;color:var(--ui-text-2);font-weight:400}
-.visual-choices{grid-template-columns:minmax(0,1fr)}
+header, .form-body { overflow-wrap: anywhere }
+header h2 { font-size: var(--ui-subhead-size); line-height: 1.4; margin: 0; color: var(--ui-text-2); font-weight: 400 }
+header h2:empty { display: none }
+.form-stack, .form-columns { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; align-items: start }
+.form-body { margin: 26px 0 32px; gap: 22px }
+.form-columns { --column-width: 320px; display: flex; flex-wrap: wrap; gap: 24px }
+.form-columns > * { flex: 1 1 var(--column-width); min-width: 0 }
+.form-body :is(fieldset,.description,.preview-shell,.choices,.recommendation) { margin: 0 }
+.form-body :is(fieldset,legend,.form-stack,.form-columns,.choice-group,.notes-group) { min-width: 0; max-width: 100% }
+.form-body fieldset + fieldset { margin-top: 10px }
+.form-columns > fieldset + fieldset { margin-top: 0 }
+.section-heading { margin: 0; font: var(--ui-heading-weight) 20px/1.3 var(--ui-font-heading) }
+.form-body hr { margin: 4px 0; width: 100%; border: none; border-top: 1px solid var(--ui-border-2) }
+.form-body .rich-content { font-size: var(--ui-reading-size); line-height: var(--ui-reading-line) }
+.form-body .rich-content :is(p,ul,ol,blockquote) { max-width: 85ch }
+.form-body .rich-content > :first-child { margin-top: 0 }
+.choice-columns { grid-template-columns: repeat(auto-fit,minmax(min(100%,var(--choice-width)),1fr)) }
+.clear-selection { margin-top: 6px }
+
+/* A visual gets its own row even through nested stacks and columns. */
+main:has(.form-body :is(.preview-shell,.diagram,.rich-content img,.table-scroll)) { max-width: 1440px }
+.form-columns > :is(.preview-shell,:has(.preview-shell,.diagram,.rich-content img,.table-scroll,pre)) { flex-basis: 100% }
+.visual-choices { grid-template-columns: minmax(0,1fr) }
+.scroll-preview { overflow-x: auto }
+.scroll-preview :is(.preview-toolbar,.scroll-hint) { position: sticky; left: 0 }
+.scroll-hint { padding: 6px 12px; background: var(--ui-surface); color: var(--ui-text-2) }
+.scroll-preview:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px }
+.form-body .description.is-expanded { max-width: calc(100vw - 32px); width: max(100%,min(1280px,calc(100vw - 32px))) }

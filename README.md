@@ -64,7 +64,7 @@ Example requests:
 
 `show-outcome` owns a separate report page with rich content, optional Notes, and selectable next steps. Both workflows follow [fungi](skills/fungi/SKILL.md) for availability and completion. [fungi-ui](skills/fungi-ui/SKILL.md) owns reusable components and the `classic`, `paper`, and `paper-dark` themes. A personal `~/.config/fungi-ui/settings.json` setting can override the template theme. Component guidance is for authoring interfaces; prepared workflow callers only supply JSON, assemble, launch, and interpret the result.
 
-Grill-form accepts a JSON input file. Feedback separates final prototype settings from comment-time snapshots, and inline image references resolve to Fungi artifacts. See its [workflow](skills/grill-form/SKILL.md), [authoring guide](skills/grill-form/references/authoring.md), and [reusable visual examples](skills/grill-form/assets/examples.json).
+Grill-form accepts a JSON input file. Compose a [round](skills/grill-form/assets/round.json) with Markdown, choices, notes, and previews in any order. Visuals get full-width rows. Existing `questions` files still work. Feedback separates final prototype settings from comment-time snapshots, and inline image references resolve to Fungi artifacts. See its [workflow](skills/grill-form/SKILL.md), [authoring guide](skills/grill-form/references/authoring.md), and [reusable visual examples](skills/grill-form/assets/examples.json).
 
 `icon-design` uses App Icons, ktnr's Dribbble shots, and Icon Museum as default references. It calls `visual-spikes` with four icon directions. For an individual installation, keep `icon-design`, `visual-spikes`, `grill-form`, `fungi`, and `fungi-ui` in sibling directories.
 

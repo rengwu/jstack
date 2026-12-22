@@ -1,44 +1,71 @@
-# Authoring
+# Compose a round
 
-Write JSON, run the workflow’s assembler, then open the returned page. See the [launch instructions](../SKILL.md). The assembler validates the input and exits with the reason instead of producing a bundle when it is invalid; fix the JSON and run it again. Do not develop a new page per interview. The source HTML composes shared components and must be assembled with the sibling `fungi-ui` kit.
+Write `title`, optional `projectName`, and an ordered `blocks` array. A string is Markdown. Mix prose and controls freely, including inside a question. The [assembler](../SKILL.md#present-the-form) validates the JSON before creating a bundle.
 
 ```json
 {
-  "projectName": "My project",
-  "title": "Release decisions",
-  "questions": [{
-    "id": "scope",
-    "prompt": "Which scope should we ship first?",
-    "recommendation": "Start with the core flow so we can observe real usage.",
-    "options": ["Core flow", "Full workflow"]
-  }, {
-    "id": "improvements",
-    "prompt": "Which improvements should we explore?",
-    "selection": "multiple",
-    "options": ["Search", "Activity overview", "Workspace recipes"]
-  }, {
-    "id": "concerns",
-    "prompt": "What would block you from using this?"
-  }]
+  "title": "Round 1 — Organization",
+  "blocks": [
+    "You save a type specimen for **two projects**. Later you annotate it in one.",
+    {
+      "type": "question", "id": "membership",
+      "prompt": "Should the other project see those notes?",
+      "blocks": [
+        "This also affects what happens when you fix a broken link.",
+        {"type": "choices", "options": ["A. Share one reference", "B. Keep separate copies"]},
+        "I'd pick **A** so a single edit fixes the link everywhere.",
+        {"type": "notes", "label": "Any exceptions?"}
+      ]
+    },
+    {"type": "choices", "id": "depth", "prompt": "How deep should collections go?",
+     "options": ["Flat list", "Two levels", "Unlimited nesting"], "minWidth": 200}
+  ]
 }
 ```
 
-Use as many questions and options as the task needs. Prefer focused rounds for readability; this is guidance, not a count limit. `number` can continue a prior round. IDs are optional; explicit IDs use letters, digits, `_` and `-`, and start with a letter/digit. `other` is reserved. Options can be strings or `{id,label,preview}` objects. Set `selection: "multiple"` for checkboxes when several choices can apply; omit it or use `"single"` for radios when one answer is needed. Unknown modes are rejected. Notes and “Something else” are built in; the latter can accompany other checkboxes and needs an explanation. No answer is selected by default.
+See a [complete round](../assets/round.json) with a tree, side-by-side questions and an open response. Use any number of questions and options.
 
-Each item needs a `prompt`, `context`, or `preview`. Recommendations and choices are optional. `required:true` is for an answer necessary to proceed; otherwise partial feedback is accepted. Empty items remain unresolved, and a completely blank form cannot submit.
+## Pieces
 
-`context` supports offline Markdown, tables, code and fenced Mermaid diagrams through bundled Marked, DOMPurify and Pele. Raw HTML is text. Omit diagram configuration directives, links, external images and custom icons. External navigation is disabled.
+| Block | How it works |
+| --- | --- |
+| `"Markdown"` or `{"type":"markdown","text":"…"}` | Paragraphs, emphasis, lists, tables, fenced code, ASCII trees, Mermaid diagrams and inline raster data images. Raw HTML appears as text. |
+| `{"type":"heading","text":"…" }` or `{"type":"divider"}` | Group related decisions. Markdown headings also work. |
+| `{"type":"stack","blocks":[…]}` | Keep a sequence together, for example as one column. |
+| `{"type":"columns","blocks":[…]}` | Place children side by side when they fit. Optional `minWidth` in pixels defaults to 320 per child. Visuals take a full row even in nested groups. |
+| `{"type":"visual","html":"…","label":"…"}` | Show an illustration anywhere without collecting an answer or saving state. Label is optional. |
+| `{"type":"question","prompt":"…","blocks":[…]}` | Group controls into one answer. Add prose and illustrations around them in any order. |
 
-`preview:{html,height,state}` shows a sandboxed inline frame. Height is a positive integer in pixels (default 280); state is a JSON object. Include the preview’s own styles. Embed SVG or raster data URLs. External scripts, styles, fonts, requests and nested frames are blocked. For interactive controls, read `window.fungiPreview.state` and call `window.fungiPreview.setState({...})` (the existing `window.grill` alias also works) with the complete state when a meaningful value changes. DOM changes alone do not persist. Avoid clocks and randomness when the submitted view must be reproducible.
+**Answer controls** work inside a question. For a standalone control, put the `prompt` and any question fields directly on it.
 
-When comparing designs, put each design in the `preview` of its labeled option. The form gives each option a full-width row. For example, three settings-window alternatives belong in three options, each showing one window. Fit the design to the available frame width and set its height for the content users need to inspect.
+- `{"type":"choices","options":["A","B"]}` gives radios. Use `"selection":"multiple"` for checkboxes. Options can also be objects with `id`, `label`, optional `preview` and optional `recommendation` explaining a suggested option. Nothing is preselected. For short text options set `minWidth` in pixels to let them share a row. Add `"other":true` and a notes block in the same question to offer “Something else”. It needs an explanation and can accompany other checkboxes.
+- `{"type":"notes","label":"What would you change?"}` adds free text and pasted images. The label is optional. `compact` defaults to true with choices and false otherwise.
+- `{"type":"preview","html":"…"}` collects interactive state and region comments. It can share an answer with choices and notes. A preview on an option selects or toggles that option instead.
 
-Open previews support region comments; option previews toggle a checkbox or select a radio. Use native options for ordinary choices instead of recreating selection controls in a preview. Notes and comments accept pasted PNG/JPEG/GIF/WebP images, represented by numbered chips. Review [examples.json](../assets/examples.json) for visual options, a stateful control and region feedback. Example content is not a project decision.
+Each question needs a plain-text `prompt` and at least one control. Use each control type once per answer. To collect independent answers, put separate questions in the same stack or columns. A round needs at least one answerable item. Explanations, groups and illustrations create no extra answers.
 
-There are no fixed field-length, question, option, comment, or image-count caps. Fungi’s advertised JSON and artifact byte budgets apply; the runtime also accounts for retained artifacts. A rejected save keeps the editor content and the last acknowledged draft available. Reduce the payload or split the round if a runtime budget is exceeded; content is never silently truncated. Diagram rendering can fall back to its preserved source if its renderer cannot handle a definition. Drafts save after a short typing pause; only the “Draft saved” acknowledgment establishes persistence.
+Optional question fields are `id`, `number` (positive, unique, displays a prefix), and `required:true` for feedback necessary to proceed. IDs default to `q1`, `q2`, etc. by question number. Use stable IDs for follow-ups. IDs start with a letter or digit and contain letters, digits, `_` or `-`. The ID `other` is reserved.
 
-## Results and drafts
+## Space for visuals
 
-New results use `grill-form/v2`. Each answer has `selection`, `choiceIds` and matching `choices` arrays in option order, alongside notes, comments, preview states and status. Single-selection answers have zero or one choice. Empty selections with no other feedback are `untouched`, not an explicit rejection or approval. Selecting “Something else” requires notes or a comment. `required` still requires feedback, which can be notes or comments rather than a choice.
+Forms with previews, diagrams, images or tables can use up to 1440 px. Each preview gets a full row and defaults to 520 px tall. Use separate option previews for alternatives, including when explaining a comparison in prose. Show controls and text at their intended size. Set `height` to fit the actual design. For a fixed desktop layout, set `minWidth` to the smallest usable canvas width. A narrower window scrolls within that preview. For responsive designs omit `minWidth`.
 
-Selections save and restore with the rest of the draft. Retained v1 results use `choiceId` and `choice`; compatible v1 drafts are converted when restored by the new page. Unknown schemas, changed selection modes, duplicate selected IDs and unavailable choices fail explicitly. Keep older retained bundles and inputs for reopening.
+```json
+{
+  "type": "preview", "id": "review", "prompt": "What needs changing in the sidebar?",
+  "minWidth": 960, "height": 640,
+  "html": "<style>body{margin:0;display:grid;grid-template-columns:260px 1fr;font:16px system-ui}nav,main{padding:24px}nav{background:#eee;min-height:100vh}</style><nav>Collections<hr>Design<br>Research</nav><main>Website redesign</main>"
+}
+```
+
+Use the same sizing and HTML fields for `visual` and for an option's `preview` object. Include the frame's styles. Inline SVG and raster data URLs work. The sandbox blocks external resources, requests and nested frames. For Markdown diagrams omit configuration directives, links, external images and custom icons. Unsupported diagrams retain their source.
+
+For interactive previews, optionally set `state` to a JSON object. Read `window.fungiPreview.state` and call `window.fungiPreview.setState({...})` with the complete state when a meaningful value changes. DOM changes alone do not persist. The `window.grill` alias still works. See [visual examples](../assets/examples.json) for selectable previews and stateful controls.
+
+## Compatibility and results
+
+Existing `{title, questions:[…]}` files still work. Use either `questions` or `blocks` per file. Each legacy item needs a `prompt`, Markdown `context`, or `preview`. Optional `recommendation`, `selection`, `options`, `id`, `number` and `required` retain their meanings. This shorthand automatically numbers questions, adds notes and includes “Something else” with choices.
+
+Both formats return [grill-form/v2 answers](../SKILL.md#interpret-the-feedback) in reading order. Feedback can be a choice, notes, a comment or changed preview state. Partial feedback is fine unless a required item is missing. A blank form cannot submit. Drafts restore selections and compatible v1 scalar choices. Unknown schemas, changed selection modes, duplicate IDs and unavailable choices fail explicitly.
+
+Notes and comments accept pasted PNG, JPEG, GIF and WebP images as numbered chips. Fungi's JSON and artifact byte budgets apply, including retained artifacts. Only “Draft saved” confirms persistence. A rejected save preserves the editor and last acknowledged draft. Reduce the payload or split the round when needed.

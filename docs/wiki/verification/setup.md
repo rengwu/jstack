@@ -1,7 +1,7 @@
 ---
 title: Fungi workflow verification setup
 section: Verification
-updated: 2026-11-18
+updated: 2026-12-22
 ---
 # Fungi workflow verification setup
 
@@ -17,6 +17,7 @@ Install Fungi and put `fungi` on PATH for normal skill use. The native developme
 
 ```sh
 node scripts/native-smoke.mjs FUNGI_BINARY EVIDENCE/grill-native.json
+node scripts/native-smoke.mjs FUNGI_BINARY EVIDENCE/grill-blocks-native.json --blocks
 node scripts/show-outcome-native-smoke.mjs FUNGI_BINARY EVIDENCE/outcome-native.json
 node scripts/ui-theme-native-smoke.mjs FUNGI_BINARY EVIDENCE/native-themes.json
 ```
@@ -40,9 +41,9 @@ node scripts/ui-theme-smoke.mjs PUPPETEER_MODULE CHROME EVIDENCE/themes
 
 They start an isolated headless browser and local fixture server, block external requests, inject a public bridge test double, capture desktop/narrow layouts, and close the browser/server afterward. They check component interactions, save/submit recovery, theme contrast, fonts, and overflow; they do not prove a live host callback or physical OS clipboard behavior. Inspect screenshots when changing appearance.
 
-The grill-form browser driver checks radio/checkbox/label/preview and keyboard interaction, clearing, v1 draft conversion, 25 pasted images, long notes, and an advertised JSON-budget failure followed by recovery. In the native grill-form check, three preview alternatives must each measure the full width of the choice list. Stacking them gives settings windows and other detailed designs room for their controls and labels. This check passed in Fungi v0.1.0-alpha.2 on 2026-11-18.
+The grill-form browser driver assembles the example round, checks the placement of prose, restores choices and notes across columns, and verifies that a 960 px preview scrolls locally on a 420 px screen. It also checks radio/checkbox/label/preview and keyboard interaction, clearing, v1 draft conversion, 25 pasted images, long notes, and an advertised JSON-budget failure followed by recovery. In the native grill-form check, three preview alternatives must each measure the full width of the choice list. Stacking them gives settings windows and other detailed designs room for their controls and labels. This check passed in Fungi v0.1.0-alpha.2 on 2026-11-18.
 
-The native driver also exercises 12 questions, 15 options, 21 comments, long notes/state, and retained selections through cancellation and reopening.
+The native driver runs the same checks on the original question list and, with `--blocks`, the composed form. Each run exercises 12 questions, 15 options, 21 comments, long notes/state, and retained selections through cancellation and reopening.
 
 ## Portable layout and documentation
 

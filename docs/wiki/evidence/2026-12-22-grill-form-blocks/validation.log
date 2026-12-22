@@ -1,0 +1,4 @@
+Frontmatter validated with skill-creator quick_validate.py 20
+Existing defaultPrompt is a single string as in the local build-ios-apps, build-macos-apps and expo manifests. The plugin-creator guide shows an array. Manifest unchanged.
+Manifest fallback passed. Installed plugin-creator validate_plugin_name plus local JSON, version, metadata, skills and asset checks. validate_plugin.py unavailable.
+Grill-form documentation links, README paths and local module imports resolved.

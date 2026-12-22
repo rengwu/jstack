@@ -99,11 +99,23 @@ const input={projectName:'Disposable native check',title:'Synthetic fixture — 
  {id:'many',prompt:'Choose several proposals',selection:'multiple',options:Array.from({length:15},(_,i)=>({id:'proposal'+(i+1),label:'Proposal '+(i+1),...(i<3?{preview:{height:80,html:'<button>Proposal preview</button>'}}:{})}))},
  ...Array.from({length:7},(_,i)=>({id:'extra'+i,prompt:'Additional review '+(i+1)}))
 ]};
+// Exercise the same native draft, artifact and preview assertions for both inputs.
+if(process.argv.includes('--blocks')){
+ input.blocks=['Shared **introduction**.', ...input.questions.map(({id,prompt,required,context,preview,options,selection})=>({
+  type:'question',id,prompt,required,blocks:[
+   ...(context?[context]:[]),
+   ...(preview?[{type:'preview',...preview}]:[]),
+   ...(options?[{type:'choices',selection,options,other:true},'After the choices.']:[]),
+   {type:'notes'}
+  ]
+ }))];
+ delete input.questions;
+}
 await writeFile(path.join(directory,'input.json'),JSON.stringify(input));
 const env={...process.env,FUNGI_STATE_DIR:path.join(directory,'sessions')};
 delete env.CODEX_THREAD_ID;
 const run=async args=>JSON.parse((await promisify(execFile)(binary,args,{env,timeout:45000,maxBuffer:4*1024*1024})).stdout);
-const evidence={binary,directory,version:await run(['version']),doctor:await run(['doctor'])};
+const evidence={binary,directory,format:input.blocks?'blocks':'questions',version:await run(['version']),doctor:await run(['doctor'])};
 try{
  evidence.cancelled=await run(['open',path.join(assets,'form.html'),'--input',path.join(directory,'input.json'),'--delivery','wait']);
  assert.equal(evidence.cancelled.outcome,'cancelled',JSON.stringify(evidence.cancelled));

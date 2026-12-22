@@ -34,7 +34,7 @@ const png='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCA
 let browser;const evidence={scope:'Prepared grill-form controls; public bridge test double',bundle:root,checks:[],consoleErrors:[]};
 try{
  browser=await puppeteer.launch({executablePath:chromePath,headless:true,args:['--no-sandbox']});
- async function open(input,draft=null,budget=limits){
+ async function open(input,draft=null,budget=limits,count=input.questions.length){
   const page=await browser.newPage();await page.setViewport({width:1200,height:900});
   page.on('pageerror',error=>evidence.consoleErrors.push(error.message));
   await page.setRequestInterception(true);
@@ -48,7 +48,7 @@ try{
     cancel:async()=>{window.cancelled=true;}
    };
   },{input,draft,limits:budget});
-  await page.goto(url);await page.waitForFunction(count=>document.querySelectorAll('fieldset').length===count,{},input.questions.length);
+  await page.goto(url);await page.waitForFunction(count=>document.querySelectorAll('fieldset').length===count,{},count);
   return page;
  }
  const selected=page=>page.$$eval('input[name="many"]:checked',inputs=>inputs.map(input=>input.value));
@@ -96,6 +96,51 @@ try{
  assert.deepEqual(result.answers[0].choices,['Proposal 1','Proposal 15','Something else']);
  assert.equal(result.answers[2].status,'untouched');
  evidence.checks.push('12 questions and 15 options','Radio, checkbox, label, keyboard, preview toggle and clear','Something else with other selections','Draft restoration and array results','1200 px and 420 px layouts');
+
+ const round=JSON.parse(await readFile(path.join(root,'workflow/assets/round.json'),'utf8'));
+ const composed=await open(round,null,limits,4);
+ await composed.evaluate(()=>document.fonts.ready);
+ assert.deepEqual(await composed.$$eval('fieldset:first-of-type > .form-stack > *',nodes=>nodes.slice(0,3).map(node=>node.className)),['description','choice-group','description']);
+ assert.equal(await composed.$('input[value="other"],#notes-membership'),null);
+ await composed.click('input[name="membership"][value="link"]');
+ await composed.click('input[name="sidebar"][value="option2"]');
+ await composed.focus('#notes-nesting');await composed.keyboard.sendCharacter('Keep search handy.');
+ await saved(composed);
+ const restored=await open(round,await composed.evaluate(()=>saved.data),limits,4);
+ await restored.evaluate(()=>document.fonts.ready);
+ assert.equal(await restored.$eval('#notes-nesting',node=>node.textContent),'Keep search handy.');
+ const columns=page=>page.$$eval('.form-columns > fieldset',nodes=>nodes.map(node=>node.getBoundingClientRect().top));
+ const desktop=await columns(restored);assert.equal(desktop[0],desktop[1]);
+ await restored.screenshot({path:path.join(output,'round-desktop.png'),fullPage:true});
+ await restored.setViewport({width:420,height:900});
+ const narrow=await columns(restored);assert.ok(narrow[1]>narrow[0]);
+ assert.ok(await restored.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await restored.screenshot({path:path.join(output,'round-narrow.png'),fullPage:true});
+ await restored.click('#submit');
+ assert.deepEqual(await restored.evaluate(()=>submissions[0].data.answers.map(a=>[a.questionId,a.choiceIds])),[
+  ['membership',['link']],['nesting',[]],['sidebar',['option2']],['gaps',[]]
+ ]);
+ evidence.checks.push('Markdown before and after controls, responsive columns, optional notes and restored answers');
+
+ const illustration={html:'<style>body{margin:0;font:18px system-ui;background:#f6f5f1;color:#333}main{display:grid;grid-template-columns:260px auto;height:100vh}nav{padding:32px;background:#e6e4de}article{padding:32px}</style><main><nav>Collections<br><br>Design<br>Research</nav><article><b>Design</b><p>Website redesign</p></article></main>',minWidth:960};
+ const roomy=await open({title:'Review the sidebar',blocks:[{type:'columns',blocks:[
+  {type:'stack',blocks:[{type:'visual',...illustration,label:'Sidebar example'}]},
+  {type:'question',prompt:'How does the navigation feel?',blocks:[
+   {type:'preview',...illustration,height:240},
+   {type:'choices',options:[{id:'keep',label:'Keep',preview:illustration},'Change']}
+  ]}
+ ]}]},null,limits,1);
+ await roomy.waitForFunction(()=>[...document.querySelectorAll('.prototype')].every(node=>node.clientWidth>1100));
+ assert.equal(await roomy.$eval('.prototype',node=>node.clientHeight),520);
+ assert.equal(await roomy.$$eval('.comment-toggle',nodes=>nodes.length),1);
+ assert.equal(await roomy.$('.scroll-hint:not([hidden])'),null);
+ await roomy.screenshot({path:path.join(output,'wide-desktop.png')});
+ await roomy.setViewport({width:420,height:900});
+ await roomy.waitForFunction(()=>[...document.querySelectorAll('.prototype')].every(node=>node.clientWidth===960));
+ assert.ok(await roomy.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.scroll-preview')].every(node=>node.scrollWidth>node.clientWidth)));
+ await roomy.waitForSelector('.scroll-hint:not([hidden])');
+ await roomy.screenshot({path:path.join(output,'wide-narrow.png')});
+ evidence.checks.push('Illustrations, review frames and option cards span columns. A fixed canvas scrolls locally at 420 px');
 
  const legacyInput={title:'Legacy recovery',questions:[{id:'legacy',prompt:'Choose one',options:['A','B']}]};
  const legacy=await open(legacyInput,{schema:'grill-form/v1',title:legacyInput.title,answers:[{questionId:'legacy',choiceId:'option2',notes:'Saved earlier'}]});
