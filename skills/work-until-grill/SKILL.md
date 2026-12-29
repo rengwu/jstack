@@ -10,8 +10,8 @@ Conform to [jstack's conventions](../../references/stack-contract.md).
 
 Investigate discoverable facts through code, tools, sources and tests.
 
-Carry work through implementation, verification, and records following
-the project's standards. Keep progress updates infrequent and concise.
+Carry work through implementation and verification. Follow the
+[documentation rules](../../references/stack-contract.md#documentation) for requested records. Keep progress updates infrequent and concise.
 
 ## Return when decision is necessary
 
@@ -38,4 +38,4 @@ Only pause or stop when:
 ## Closing up
 
 At completion, report the result, verification and material limits.
-If interrupted, leave a checkpoint with the next concrete action.
+If interrupted, report the next concrete action in chat unless the user specified another destination.

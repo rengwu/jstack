@@ -1,12 +1,10 @@
 ---
 name: grill-me
-description: Run a batched interview to clarify a plan, design, or decision and record accepted outcomes in the target project's notes. Use when the user asks to be grilled, interviewed, or to stress-test an idea through questions; do not impose an interview on routine implementation requests.
+description: Run a batched interview to clarify a plan, design or decision. Use when the user asks to be grilled, interviewed or to stress-test an idea through questions.
 ---
 # Grill me
 
 Build shared understanding through rounds of consequential questions. Adapted from Matt Pocock's grilling workflow; see [provenance](references/upstream.md) and [MIT license](LICENSE).
-
-Read [jstack conventions](../../references/stack-contract.md). Use [plan](../plan/SKILL.md) to interpret and preserve planning outcomes in the project's existing documentation. Resolve the target project before writing; never write project records into jstack's source, installed plugin, or examples. If the project is unclear, clarify the destination before persisting; useful discussion may continue meanwhile.
 
 ## Ground the discussion
 
@@ -33,14 +31,8 @@ After each answer round, recompute the ready questions. Answers can eliminate br
 
 Partial answers settle only the answered decisions. Ask again only for consequential unresolved prerequisites, not every unanswered item mechanically. An explicit “use your recommendations for the rest” delegates those choices; silence does not. Record a recommendation as accepted only when the user accepts it or delegates the choice. A request to pause or stop ends questioning; preserve the open branches.
 
-## Keep the project record current
-
-After decisions or meaningful changes, use plan's saving rules and the project's existing documentation. Pass along accepted decisions, their reasons, important open questions, and explicit deferrals; do not turn deferrals into assumed answers. Let plan handle storage and any wiki operations without starting another interview. A missing target or persistence tool is a reporting limitation, not permission to store records in the plugin.
-
-Do not mark planned behavior as implemented or verified. Once the expected behavior is clear, feature-map can turn it into observable outcomes and verification recipes within the user's requested scope.
-
 ## Finish with sufficient clarity
 
 Stop when the scoped outcome is understood and consequential branches are resolved or explicitly deferred, even if speculative low-value branches remain. Continue when consequential uncertainty remains and the user wants to explore it. Avoid exhaustive questioning solely to claim the entire imaginable tree is complete.
 
-Summarize the agreed outcome, major decisions, deferred questions, and the next useful step. Confirm shared understanding if it has not already been established. Interview completion does not authorize implementation: proceed only within existing authorization, or wait for the user's instruction to implement. Do not demand a second confirmation when the user has already confirmed the understanding and authorized that next step.
+Summarize the agreed outcome, decisions and reasons, deferred questions and next useful step in chat. Use a documentation skill only on explicit request. Distinguish agreed behavior from what has been implemented or verified. Continue with implementation only if already authorized.

@@ -2,3 +2,5 @@ interface:
   display_name: "Wiki"
   short_description: "Edit, link, validate, and render Markdown wikis."
   default_prompt: "Use $wiki to create or update this project’s wiki."
+policy:
+  allow_implicit_invocation: false

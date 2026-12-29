@@ -1,0 +1,6 @@
+interface:
+  display_name: "Project Docs"
+  short_description: "Keep concise project docs, memory and handoffs."
+  default_prompt: "Use $project-docs to save what a future agent would need from this task."
+policy:
+  allow_implicit_invocation: false

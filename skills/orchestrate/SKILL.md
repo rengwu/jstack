@@ -11,7 +11,7 @@ description: Run a project with two agent sessions, an orchestrator and one impl
 
 ## Start
 
-1. Resolve the target project ([target project boundary](../../references/stack-contract.md#target-project-boundary)). Workflow state lives in `.agents/jstack/orchestrate/`; add that path to the project's `.gitignore` if it isn't there.
+1. Resolve the target project ([project boundaries](../../references/stack-contract.md#project-boundaries)). Workflow state lives in `.agents/jstack/orchestrate/`; add that path to the project's `.gitignore` if it isn't there.
 2. Read `.agents/jstack/orchestrate/implementor.json`. If it is missing, ask the user which agent implements and how to launch it; never assume one. Store the answer in the [implementor file](references/transports.md#implementor-file) so later sessions restart it without asking.
 3. Choose the [transport](references/transports.md): Rex when this session runs in Rex; otherwise tmux when it is installed, in a pane beside this session or in a tab the user opens in any terminal. Without tmux, ask the user to choose a headless implementor or a tab where they type each notice themselves.
 4. Start the implementor with the [starting prompt](references/implementor-prompt.md), and confirm it is running before sending work.
@@ -24,13 +24,13 @@ Wait for replies with [wait-for-message.mjs](scripts/wait-for-message.mjs), run 
 
 ## Briefs
 
-Write each piece of work as a brief before it starts: in the project's jstack wiki (`docs/wiki/build/`) when it has one, otherwise in `.agents/jstack/orchestrate/build-guides/`. Never create a wiki just for this. A brief names its goal, the decisions that apply, the exact behavior, references (files, prototypes, screenshots), the checks, and anything off limits. Requests the user makes while work is underway become new sections, queued behind the current one.
+Write briefs in `.agents/jstack/orchestrate/build-guides/` by default. Use a different destination only as requested under the [documentation rules](../../references/stack-contract.md#documentation). Pass the requested scope and applicable documentation workflow to the implementor. A brief names its goal, decisions, exact behavior, references, checks and limits. Add new requests to the queue in order.
 
 ## The loop
 
 1. Send a brief. The implementor replies with pushback before writing code, or says it has none.
 2. Answer each point. If either side still disagrees after that one exchange, ask the user with [grill-form](../grill-form/SKILL.md), attributing both positions. Parts that don't depend on the answer go ahead.
-3. The implementor builds, runs the brief's checks, records the run (with [verify-change](../verify-change/SKILL.md) when the project keeps a wiki), and reports.
+3. The implementor builds, runs the brief's checks and reports results in the mail thread. Use [verify-change](../verify-change/SKILL.md) as needed under the same documentation scope.
 4. Review the diff and the run yourself; a report is not a review. Send findings as a numbered list. Repeat until the review passes.
 5. Tell the implementor to commit. One commit per brief unless the brief says otherwise.
 

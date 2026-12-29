@@ -4,21 +4,21 @@ description: Audit and repair drift in a project's feature map, verification set
 ---
 # Maintain verification
 
-Read [the shared conventions](../../references/stack-contract.md). Locate the project's wiki, feature index, verification setup, and recent runs. If none exists, use the bundled `feature-map` and `verify-change` skills to establish a small real workflow instead of inventing audit results.
+Follow the [documentation rules](../../references/stack-contract.md#documentation). Locate existing feature records, setup and recent checks. If missing, report the gap and check a small real workflow within scope.
 
 ## Check the requested scope
 
-For a periodic audit, cover the mapped features; for a targeted stale recipe, check that feature and affected shared tooling. Compare the index to feature files and inspect relevant source changes for missing or renamed entry points, prerequisites, flags, selectors, or expected behavior.
+For a periodic audit, cover the mapped features; for a targeted stale recipe, check that feature and affected shared tooling. Compare available records with the product and inspect relevant source changes for missing or renamed entry points, prerequisites, flags, selectors, or expected behavior.
 
 Check source findings by exercising the live app with the same build-identity and evidence discipline as `verify-change`. A source-only review cannot establish a working recipe. Group compatible checks to reduce setup work, but use one driver owner for a shared instance. Record blocked paths explicitly; don't turn incomplete coverage into a clean audit.
 
 ## Classify before editing
 
-- **Documentation drift:** agreed behavior or navigation changed and the map is outdated. Correct it with the supporting decision/source and live observation.
+- **Documentation drift:** identify the correction from the supporting decision and live observation. Apply it only within the requested edit scope.
 - **Harness gap:** the app works but the recipe or driver cannot exercise it. Repair the verification tooling and re-run the repaired path before calling it usable.
 - **Product regression:** observed behavior contradicts the accepted expectation. Preserve the expectation and report the failure. Do not adjust the map to make the app pass.
 - **Unclear intent:** source and records disagree without an accepted decision. Record the open question; don't choose a new product requirement during maintenance.
 
-Default edits are limited to the wiki and its project-local verification tools. Product repairs, commits, or publishing need authorization from the enclosing task. Preserve old run reports. Record a new audit run with actual per-scenario outcomes using the shared run contract; link repaired recipes and remaining gaps.
+Limit edits to authorized verification tooling and records. Preserve historical reports. Product changes, commits and publishing require separate authorization.
 
-Use verify-change’s report metadata checker on the audit report directory, then [wiki](../wiki/SKILL.md) to rebuild and check the document structure. Report clean only when the selected coverage completed without drift or failures; otherwise report corrected items, product findings, and incomplete coverage. Don't create a branch or PR solely to report a clean audit.
+For a requested audit, document repairs, findings, blockers and untested paths using the established project workflow. If none exists, ask which format to use. Follow project checks for updated records. Claim clean coverage only for completed checks without drift or failures.

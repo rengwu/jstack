@@ -1,12 +1,12 @@
 ---
 name: site-analysis
-description: Study a website's design language, layout, content blocks, typography and interactions, and record the findings as a standalone group of pages in the project's wiki. Use when the user asks to study, analyse or break down a website or its design.
+description: Study a website's design language, layout, content blocks, typography and interactions. Use when asked to analyse or break down a website or its design.
 ---
 # Site analysis
 
 Study one website the way a designer would. The result should let someone understand the site's design, and choose and adapt its pieces, without visiting it again. Describe what the site does and why it works. Adapting it to anything else is a separate step, so keep the study about the site alone.
 
-Work in the target project's wiki, following the [target project boundary](../../references/stack-contract.md#target-project-boundary). Use [wiki](../wiki/SKILL.md) for page operations, attachments and build/check.
+Follow the [documentation rules](../../references/stack-contract.md#documentation). Present the study in chat or the requested destination. Treat the pages below as sections unless the user explicitly requests wiki output.
 
 ## Scope
 
@@ -64,7 +64,13 @@ Cover what applies to each block:
 What differs from the main block, with its own image.
 ```
 
-## Record
+## Deliver
+
+Report what the study covers and what was left out. Use still images only, cropped to the block or state shown. Keep files small (JPEG or WebP).
+
+## Wiki output only
+
+Skip the following layout and build steps unless the user explicitly requests wiki output. Use [wiki](../wiki/SKILL.md) for pages and attachments.
 
 Keep the study as a standalone group: its pages link only to each other, to their own images and to the studied site. The wiki home links to the study once. Give every page the same `section` so the reader groups the study together, and use `order` to put the overview first, then the site-wide topics, the cross-cutting pages, the block pages and the components. Studying the site again updates the group in place and records the new date in its overview.
 
@@ -82,4 +88,4 @@ Keep the study as a standalone group: its pages link only to each other, to thei
   attachments/site-analysis/<site>/
 ```
 
-Use still images only. Crop each to the block or state it shows, and keep files small (JPEG or WebP). Build and check the wiki, then report where the study is, what it covers and what was left out.
+Build and check the requested wiki, then report the study location.

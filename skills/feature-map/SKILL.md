@@ -1,21 +1,21 @@
 ---
 name: feature-map
-description: Create or update a project's user-facing feature map with expected behavior, entry points, and executable verification recipes in its shared wiki. Use to map features or update their documented behavior after a change.
+description: Map user-facing behavior, entry points, expected outcomes and verification recipes. Use when asked to map features or update documented behavior.
 ---
 # Feature map
 
-Read [the shared conventions](../../references/stack-contract.md). Work in the target project's wiki, normally `docs/wiki/`. If no wiki exists, use [wiki](../wiki/SKILL.md) to establish it without inventing project requirements.
+Save the map using the project's [documentation conventions](../../references/stack-contract.md#documentation). Follow the established workflow for feature records or ask which format to use if none exists.
 
 ## Map behavior
 
 Read existing feature records and relevant requirements and decisions. Inspect routes, menus, commands, tests, and source entry points to identify the requested behavior. Start with the requested feature or a few important workflows; do not inventory the whole product unless requested.
 
-Create or update `features/index.md` and one concise file per coherent user-facing feature using the shared feature record. Keep IDs stable, and link related decisions and features. Distinguish expected behavior supported by requirements from behavior merely observed in code. Surface ambiguity rather than declaring current bugs to be the intended contract.
+Update the existing feature description where possible. Preserve identifiers and relevant links. Distinguish agreed requirements from observed behavior and surface ambiguities.
 
-Document all relevant entry points, prerequisites, observable outcomes, and affected variants. Include cross-feature journeys when a shared state transition matters. Give exact actions using the project's actual tools from `verification/setup.md`; don't invent commands, selectors, or executable capability. If a driver or account is missing, record the gap. A recipe not yet run is unvalidated.
+Document relevant entry points, prerequisites, outcomes and affected variants. Include cross-feature journeys where shared state matters. Use actual commands and selectors from project tooling or existing setup. Note missing drivers or accounts and label unexecuted recipes unvalidated.
 
-Prefer a small map that another agent can follow without reading the entire codebase. Keep common launch and cleanup instructions in setup; feature pages supply only feature-specific details. Split a page when its workflows need substantially different prerequisites.
+Keep the map small. Share common setup and cleanup instructions across recipes.
 
 ## Finish
 
-Link features from the home page and relevant planning pages. Preserve verification history and record when a behavior change requires re-verification; never carry an old pass forward as proof of new code. Use wiki to maintain links and build/check the reader. Report what is mapped, what is uncertain, and which recipes still need execution.
+Report where the map lives, what remains uncertain and which checks still need to run. Preserve verification history without treating past results as proof of current behavior.

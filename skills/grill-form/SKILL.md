@@ -8,7 +8,7 @@ Read and follow [fungi](../fungi/SKILL.md) for availability, presentation, and r
 
 ## Prepare the round
 
-Establish what the user needs to decide or review. For decision interviews, use [grill-me](../grill-me/SKILL.md) and [plan](../plan/SKILL.md) when available; otherwise ask consequential unresolved questions and recommend an answer when useful. For design critique, show the design and invite open feedback. Reuse settled context.
+Establish what the user needs to decide or review. For decision interviews, use [grill-me](../grill-me/SKILL.md) when available. Otherwise ask consequential unresolved questions and recommend an answer when useful. For design critique, show the design and invite open feedback. Reuse settled context.
 
 Write a UTF-8 JSON file in a unique temporary directory. Use the [authoring guide](references/authoring.md) to compose `blocks`. Write the round as you would explain it in conversation. Put Markdown, examples, diagrams, recommendations and controls wherever they help. A quick choice can stand alone. A harder question might need a scenario before the options and your reasoning afterward. Include notes where an explanation or alternative would help.
 
@@ -38,6 +38,6 @@ For a submitted result, accept `data.schema: grill-form/v2` or retained `grill-f
 
 ## Continue the work
 
-Distinguish submitted feedback from accepted decisions. Record accepted outcomes and important open questions in the target project’s existing notes, with relevant evidence. Do not create a wiki just to run a form.
+Distinguish submitted feedback from accepted decisions. Summarize accepted outcomes and important open questions in chat. Follow the [documentation rules](../../references/stack-contract.md#documentation) for any requested records.
 
 Use another round when consequential questions remain; otherwise continue the original task. A changed sample or preview setting is feedback, not automatically a request to change the product.

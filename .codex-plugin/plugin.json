@@ -9,11 +9,11 @@
   "interface": {
     "displayName": "jstack",
     "shortDescription": "Fungi reviews and development skills.",
-    "longDescription": "Skills support autonomous work with Fungi decision interviews, native visual reviews and interactive prototypes, icon design, shared UI components and themes, planning, plain UI, lean implementation, feature maps, and evidence-based verification, with generic wiki operations for project records.",
+    "longDescription": "Skills support autonomous work with Fungi decision interviews, native visual reviews and interactive prototypes, icon design, shared UI components and themes, plain UI, lean implementation, feature maps, and evidence-based verification. Project docs and wiki support follow each project’s documentation conventions.",
     "developerName": "rengwu",
     "category": "Productivity",
     "capabilities": [],
-    "defaultPrompt": "Use plan to discuss an idea and record it with wiki in the current project.",
+    "defaultPrompt": ["Help me clarify the scope of this change."],
     "brandColor": "#4A5670",
     "composerIcon": "./assets/composer-icon.png",
     "logo": "./assets/logo.png"

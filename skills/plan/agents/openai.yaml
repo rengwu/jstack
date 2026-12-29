@@ -1,4 +1,0 @@
-interface:
-  display_name: "Plan"
-  short_description: "Discuss choices and keep project notes current."
-  default_prompt: "Use $plan to discuss this idea and record decisions in the project's existing notes."

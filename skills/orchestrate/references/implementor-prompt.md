@@ -13,8 +13,8 @@ You'll get a one-line notice when a new message arrives.
 
 Work comes as briefs. For each brief:
 1. Reply with pushback before writing code, or say you have none.
-2. Build, run the brief's checks, record the run as the project's records
-   require, and report what passed, failed, or wasn't checked.
+2. Build, run the brief's checks and report results in the mail thread.
+   Save requested records using the documentation workflow in the brief.
 3. Fix review findings. Commit only when the orchestrator says the review
    passed. Never push.
 

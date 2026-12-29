@@ -47,10 +47,9 @@ The native driver runs the same checks on the original question list and, with `
 
 For packaging changes, copy `fungi`, `fungi-ui` and `grill-form` under `skills/` in a fresh temporary root. Copy `scripts/transport.test.mjs` and `scripts/ui.test.mjs` under `scripts/`. Run both tests there and assemble a round with the bundled JSON example. Imports, fonts, themes, licenses and input snapshots must resolve locally.
 
-Validate all skills with the installed skill-creator validator and the plugin manifest with the installed plugin validator. Check local Markdown links and module imports. Validate run metadata and rebuild the wiki:
+Validate skill metadata and load the plugin manifest. Check local Markdown links and module imports. After wiki edits, rebuild and check the reader.
 
 ```sh
-node skills/verify-change/scripts/check-reports.mjs docs/wiki
 node docs/wiki/_build.mjs
 node docs/wiki/_build.mjs --check
 ```
