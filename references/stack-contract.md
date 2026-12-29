@@ -10,7 +10,7 @@ Describe capabilities and outcomes without requiring a particular agent, harness
 
 Prefer automatic delivery without model polling. Keep the exact session identity and launch receipt in conversation context; never consume another conversation's latest batch. Execute returned `argv` arrays directly when supported; `command` strings are POSIX-shell conveniences.
 
-For `grill-form`, `show-outcome`, and other Fungi interfaces, follow [fungi](../skills/fungi/SKILL.md) for host-specific delivery and result handling. Fungi owns the session and completion route; do not layer another waiter over it. Keep retained bundles and session artifacts available for reopening.
+For `grill-form` and other Fungi interfaces, follow [fungi](../skills/fungi/SKILL.md) for host-specific delivery and result handling. Fungi owns the session and completion route; do not layer another waiter over it. Keep retained bundles and session artifacts available for reopening.
 
 ## Target project boundary
 
@@ -43,7 +43,6 @@ Create folders only when used. Keep one authoritative feature description. Use r
 - `icon-design` supplies the icon brief and references to `visual-spikes`.
 - `visual-spikes` creates visual prototypes and refines the user's choice collected through `grill-form`.
 - `site-analysis`: a study of one website's design, kept as a standalone page group in the target project's wiki; uses `wiki` for pages and `grill-form` to confirm a large site's page sample.
-- `show-outcome`: result presentation with optional feedback and selectable next steps.
 - `fungi`: availability, native sessions, delivery, collection, and recovery for Fungi workflows.
 - `fungi-ui`: reusable UI components, themes, and assembly; workflows own composition and schemas.
 - `plan`: planning content in existing documentation; use `wiki` when applicable.

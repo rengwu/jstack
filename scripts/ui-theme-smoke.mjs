@@ -1,4 +1,4 @@
-// Renders the gallery and both workflows in every theme through an injected public page-API test double.
+// Renders the gallery and grill-form in every theme through an injected public page-API test double.
 // Checks bundled fonts, theme tokens, text contrast and narrow layout, and captures screenshots for review.
 import {assemble,themes} from '../skills/fungi-ui/scripts/assemble.mjs';
 import {createServer} from 'node:http';
@@ -9,15 +9,11 @@ const [modulePath,chromePath,outputPath]=process.argv.slice(2);
 if(!outputPath)throw new Error('Usage: node scripts/ui-theme-smoke.mjs PUPPETEER_MODULE CHROME OUTPUT_DIR');
 const {default:puppeteer}=await import(pathToFileURL(path.resolve(modulePath)));
 const output=path.resolve(outputPath);await mkdir(output,{recursive:true});
-const outcome={schema:'outcome/v1',id:'theme-review',projectName:'Synthetic theme check',title:'Theme tokens are in place',
- markdown:'Every component now reads colour, type and radii from `--ui-*` tokens. Themes override them under `data-theme`; workflow CSS still wins.\n\n## Implemented and checked\n\n| ID | Change | Status |\n| --- | --- | --- |\n| T1 | Token layer and cascade layers in `ui.css` | Checked |\n| T2 | Paper and paper-dark theme files | Accepted |\n| T3 | Personal theme setting read by the assembler | Checked |\n\nThe assembler applies the theme to the page before launch, so a routine caller never chooses one.\n\n> Previews remain as authored; a theme does not reach inside the sandboxed frame.\n\n## Still open\n\n- Which candidate becomes the second theme\n- Whether the classic refresh goes far enough\n\n```mermaid\nflowchart LR\n A[Template default] --> B[Personal setting] --> C[Assembled page]\n```',
- nextSteps:[{id:'review',label:'Review the paper theme',recommendation:'It is the candidate you chose to lead; confirm it before polishing the others.'},{id:'dark',label:'Prototype a dark paper variant'}]};
 const grill={projectName:'Synthetic theme check',title:'Second theme review',questions:[
  {id:'density',prompt:'How dense should report tables be?',context:'| Setting | Row height | Fits on screen |\n| --- | --- | --- |\n| Comfortable | 36 px | 14 rows |\n| Compact | 28 px | 18 rows |',recommendation:'Comfortable: reports are read more than scanned.',options:['Comfortable','Compact']},
  {id:'concerns',prompt:'Anything that feels off in this theme?'}]};
 const pages=[
  ['gallery',new URL('../skills/fungi-ui/examples/',import.meta.url),'gallery.html',null,'.diagram[data-render-state="ready"]'],
- ['outcome',new URL('../skills/show-outcome/assets/',import.meta.url),'outcome.html',outcome,'.diagram[data-render-state="ready"]'],
  ['grill-form',new URL('../skills/grill-form/assets/',import.meta.url),'form.html',grill,'#submit'],
 ];
 const types={'.html':'text/html','.css':'text/css','.mjs':'text/javascript','.js':'text/javascript','.woff2':'font/woff2'};

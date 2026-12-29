@@ -1,5 +1,5 @@
 ---
-name: adhd
+name: rule-adhd
 description: Write responses in a clear, concise, and direct manner while preserving important details.
 ---
 # ADHD

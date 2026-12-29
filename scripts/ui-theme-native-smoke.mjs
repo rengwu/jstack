@@ -1,5 +1,5 @@
 import {assemble,themes} from '../skills/fungi-ui/scripts/assemble.mjs';
-// Bounded synthetic native check: each theme's outcome page loads its tokens and bundled fonts in Fungi's WebView.
+// Bounded synthetic native check: each theme's gallery loads its tokens and bundled fonts in Fungi's WebView.
 // The injected fixture submits its own measurements; it never answers a human session.
 import {mkdtemp,readFile,writeFile} from 'node:fs/promises';
 import os from 'node:os';
@@ -23,15 +23,13 @@ try{
   fonts:[...new Set([...document.fonts].map(font=>font.family.replace(/"/g,'')+' '+font.status))].sort(),userAgent:navigator.userAgent});
 }catch(error){await fungi.submit({fixture:'theme',error:error.message});}
 `;
-const input={schema:'outcome/v1',id:'native-theme',title:'Native theme check',markdown:'Body text, `code` and a diagram.\n\n```mermaid\nflowchart LR\n A --> B\n```'};
 const evidence={binary,directory,version:await run(['version']),results:[]};
 for(const theme of await themes()){
- const {directory:assets}=await assemble({assets:new URL('../skills/show-outcome/assets/',import.meta.url),entry:'outcome.html',theme});
- const html=await readFile(path.join(assets,'outcome.html'),'utf8');
- await writeFile(path.join(assets,'outcome.html'),html.replace('</body>','<script type="module" src="fixture.mjs"></script></body>'));
+ const {directory:assets,html:page}=await assemble({assets:new URL('../skills/fungi-ui/examples/',import.meta.url),entry:'gallery.html',theme});
+ const html=await readFile(page,'utf8');
+ await writeFile(page,html.replace('</body>','<script type="module" src="fixture.mjs"></script></body>'));
  await writeFile(path.join(assets,'fixture.mjs'),fixture);
- const file=path.join(assets,'input.json');await writeFile(file,JSON.stringify(input));
- const result=await run(['open',path.join(assets,'outcome.html'),'--input',file,'--delivery','wait']);
+ const result=await run(['open',page,'--delivery','wait']);
  const data=result.data??{};
  const loaded=(data.fonts??[]).filter(font=>font.endsWith(' loaded'));
  const failures=[...(result.outcome==='submitted'?[]:['outcome '+result.outcome]),...(data.error?[data.error]:[]),...(data.theme===theme?[]:['data-theme '+data.theme]),...(loaded.length?[]:['no bundled font loaded'])];

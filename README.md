@@ -2,7 +2,7 @@
 
 <img src="assets/logo.png" alt="jstack icon: a balanced cairn of four stones" width="34%" align="right">
 
-A collection of twenty active skills for daily development: clarify designs, explore visual directions, study websites, present results, create plain UI, implement lean solutions, map features, and verify changes. Fungi powers native interviews, visual reviews, and result windows. Planning reuses the project's existing documentation. A Markdown wiki and bundled offline HTML reader support feature maps and verification evidence.
+18 skills for design, implementation, documentation and verification. Fungi powers native interviews and visual reviews.
 
 <br clear="right">
 
@@ -14,11 +14,9 @@ A collection of twenty active skills for daily development: clarify designs, exp
 | [grill-me](skills/grill-me/SKILL.md) | Clarify designs in dependency-aware rounds, with up to ten questions per round and no session-wide limit |
 | [orchestrate](skills/orchestrate/SKILL.md) | Run a project as orchestrator with one implementor agent in another session; briefs, pushback, review and commits pass through mail files |
 | [grill-form](skills/grill-form/SKILL.md) | Present interviews, visual reviews, and interactive previews in Fungi; collect decisions and feedback |
-| [grill-form-adhd](skills/grill-form-adhd/SKILL.md) | Use grill-form with ADHD writing guidance for questions and answers |
 | [icon-design](skills/icon-design/SKILL.md) | Create four distinct icon prototypes from visual references and present them in grill-form for direction selection |
 | [visual-spikes](skills/visual-spikes/SKILL.md) | Compare 3–4 visual prototypes in grill-form and refine the one you pick |
 | [site-analysis](skills/site-analysis/SKILL.md) | Study a website's design language, layout, content blocks, typography and interactions as a standalone group of wiki pages |
-| [show-outcome](skills/show-outcome/SKILL.md) | Present rich results in Fungi with optional feedback, selectable next steps, and a detailed CLI summary |
 | [fungi](skills/fungi/SKILL.md) | Handle Fungi availability, native sessions, completion, and response collection |
 | [fungi-ui](skills/fungi-ui/SKILL.md) | Compose and style Fungi interfaces with shared components, themes, and assembly helpers |
 | [plan](skills/plan/SKILL.md) | Discuss choices and keep decisions and important open questions in existing project notes |
@@ -28,14 +26,14 @@ A collection of twenty active skills for daily development: clarify designs, exp
 | [maintain-verification](skills/maintain-verification/SKILL.md) | Repair stale maps and verification tooling while reporting product regressions separately |
 | [rule-lean](skills/rule-lean/SKILL.md) | Implement and simplify relevant code with practical performance and minimal unnecessary complexity |
 | [rule-plain-ui](skills/rule-plain-ui/SKILL.md) | Create UI designs, mockups, prototypes, and implementations without unnecessary text or elements |
-| [adhd](skills/adhd/SKILL.md) | Write clear, concise, and direct responses while preserving important details |
+| [rule-adhd](skills/rule-adhd/SKILL.md) | Write clear, concise, and direct responses while preserving important details |
 | [commit](skills/commit/SKILL.md) | Commit all changes, splitting as needed |
 
 ## Using the collection
 
 The collection is packaged with a Codex plugin manifest in `.codex-plugin/plugin.json`. The skill instructions live in `skills/`; load them together so their relative references remain available.
 
-The Fungi workflows require Node.js 22+ and the [Fungi app](https://github.com/rengwu/fungi/releases), with `fungi` on PATH. All workflow instructions, components, fonts, renderers, licenses, and assembly helpers ship here; no other source checkout is needed. Keep `fungi`, `fungi-ui`, and the desired workflow directories as siblings when installing skills individually. `grill-form` and `show-outcome` can each run without the other. This repository is their maintained home for daily use.
+The Fungi workflows require Node.js 22+ and the [Fungi app](https://github.com/rengwu/fungi/releases), with `fungi` on PATH. All workflow instructions, components, fonts, renderers, licenses, and assembly helpers ship here; no other source checkout is needed. Keep `grill-form`, `fungi` and `fungi-ui` as siblings when installing skills individually.
 
 Start in the project you want to work on. Ask for a design interview with `grill-me`, or use `plan` to start or resume a planning discussion. Use `wiki` directly for document operations. Then map an important feature and verify its behavior. Use the skills that fit the task; this is not a mandatory sequence for every change.
 
@@ -49,10 +47,9 @@ Example requests:
 - “Use orchestrate: you write the briefs and review, an implementor agent builds.”
 
 - “Use grill-me to clarify this feature, then record our decisions in this project's wiki.”
-- “Use grill-form to interview me in Fungi.”
+- “Use grill-form with rule-adhd for a concise interview in Fungi.”
 - “Use icon-design to explore an icon for this app; show four directions in grill-form.”
 - “Use site-analysis to study example.com and record it in this project's wiki.”
-- “Use show-outcome for results in this conversation.”
 - “Use feature-map to document conversation renaming and its expected outcomes.”
 - “Use verify-change to check this fix and record what passed, failed, or remains untested.”
 - “Use rule-lean to implement this change and simplify the relevant code.”
@@ -62,7 +59,7 @@ Example requests:
 
 `grill-me` feeds planning outcomes into `plan`; `grill-form` presents visual reviews or interview rounds without changing grill-me. The workflow's Node.js assembler packages its prepared HTML and sibling `fungi-ui` assets into a retained offline bundle. Fungi opens the bundle in a native window, saves drafts and artifacts, and returns submitted feedback. The agent interprets that feedback through grill-me/plan. Routine use needs no server, package installation, or per-interview UI development. Bundles and results remain available for reopening.
 
-`show-outcome` owns a separate report page with rich content, optional Notes, and selectable next steps. Both workflows follow [fungi](skills/fungi/SKILL.md) for availability and completion. [fungi-ui](skills/fungi-ui/SKILL.md) owns reusable components and the `classic`, `paper`, and `paper-dark` themes. A personal `~/.config/fungi-ui/settings.json` setting can override the template theme. Component guidance is for authoring interfaces; prepared workflow callers only supply JSON, assemble, launch, and interpret the result.
+`grill-form` follows [fungi](skills/fungi/SKILL.md) for availability and completion. [fungi-ui](skills/fungi-ui/SKILL.md) owns reusable components and the `classic`, `paper`, and `paper-dark` themes. A personal `~/.config/fungi-ui/settings.json` setting can override the template theme. Component guidance is for authoring interfaces; prepared workflow callers only supply JSON, assemble, launch, and interpret the result.
 
 Grill-form accepts a JSON input file. Compose a [round](skills/grill-form/assets/round.json) with Markdown, choices, notes, and previews in any order. Visuals get full-width rows. Existing `questions` files still work. Feedback separates final prototype settings from comment-time snapshots, and inline image references resolve to Fungi artifacts. See its [workflow](skills/grill-form/SKILL.md), [authoring guide](skills/grill-form/references/authoring.md), and [reusable visual examples](skills/grill-form/assets/examples.json).
 

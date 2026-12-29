@@ -1,7 +1,7 @@
 ---
 title: Fungi workflow verification setup
 section: Verification
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 # Fungi workflow verification setup
 
@@ -18,7 +18,6 @@ Install Fungi and put `fungi` on PATH for normal skill use. The native developme
 ```sh
 node scripts/native-smoke.mjs FUNGI_BINARY EVIDENCE/grill-native.json
 node scripts/native-smoke.mjs FUNGI_BINARY EVIDENCE/grill-blocks-native.json --blocks
-node scripts/show-outcome-native-smoke.mjs FUNGI_BINARY EVIDENCE/outcome-native.json
 node scripts/ui-theme-native-smoke.mjs FUNGI_BINARY EVIDENCE/native-themes.json
 ```
 
@@ -35,7 +34,6 @@ Optional browser drivers accept an already-installed Puppeteer module and Chromi
 ```sh
 node scripts/ui-browser-smoke.mjs PUPPETEER_MODULE CHROME EVIDENCE/gallery
 node scripts/grill-form-browser-smoke.mjs PUPPETEER_MODULE CHROME EVIDENCE/grill-form
-node scripts/show-outcome-browser-smoke.mjs PUPPETEER_MODULE CHROME EVIDENCE/outcome
 node scripts/ui-theme-smoke.mjs PUPPETEER_MODULE CHROME EVIDENCE/themes
 ```
 
@@ -47,7 +45,7 @@ The native driver runs the same checks on the original question list and, with `
 
 ## Portable layout and documentation
 
-For packaging changes, copy the four skill directories and their three Node test files (`transport`, `show-outcome`, and `ui`) to a fresh temporary root, with no symlinks or other source checkout. Run those tests there and invoke each workflow's assembler with a real JSON input. Also assemble each workflow with only its `fungi` and `fungi-ui` siblings, and inspect the retained asset paths. Imports, fonts, themes, licenses, and input snapshots must resolve locally.
+For packaging changes, copy `fungi`, `fungi-ui` and `grill-form` under `skills/` in a fresh temporary root. Copy `scripts/transport.test.mjs` and `scripts/ui.test.mjs` under `scripts/`. Run both tests there and assemble a round with the bundled JSON example. Imports, fonts, themes, licenses and input snapshots must resolve locally.
 
 Validate all skills with the installed skill-creator validator and the plugin manifest with the installed plugin validator. Check local Markdown links and module imports. Validate run metadata and rebuild the wiki:
 
