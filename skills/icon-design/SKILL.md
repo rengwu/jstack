@@ -11,7 +11,7 @@ Look at these references before designing, along with any the user supplies:
 - https://www.macosicongallery.com/designers/
 - https://nelson.co/icon-design
 
-Use [visual-spikes](../visual-spikes/SKILL.md) with the user's brief and these references, starting with four icon prototypes.
+Use [visual-grill](../visual-grill/SKILL.md) with the user's brief and these references, starting with four icon prototypes.
 
 Supplementary references. Look at these for further inspiration, only when needed:
 

@@ -15,7 +15,7 @@
 | [orchestrate](skills/orchestrate/SKILL.md) | Run a project as orchestrator with one implementor agent in another session; briefs, pushback, review and commits pass through mail files |
 | [grill-form](skills/grill-form/SKILL.md) | Present interviews, visual reviews, and interactive previews in Fungi; collect decisions and feedback |
 | [icon-design](skills/icon-design/SKILL.md) | Create four distinct icon prototypes from visual references and present them in grill-form for direction selection |
-| [visual-spikes](skills/visual-spikes/SKILL.md) | Compare 3–4 visual prototypes in grill-form and refine the one you pick |
+| [visual-grill](skills/visual-grill/SKILL.md) | Compare 3–4 visual prototypes in grill-form and refine the one you pick |
 | [site-analysis](skills/site-analysis/SKILL.md) | Study a website's design language, layout, content blocks, typography and interactions |
 | [fungi](skills/fungi/SKILL.md) | Handle Fungi availability, native sessions, completion, and response collection |
 | [fungi-ui](skills/fungi-ui/SKILL.md) | Compose and style Fungi interfaces with shared components, themes, and assembly helpers |
@@ -69,7 +69,7 @@ Example requests:
 
 Grill-form accepts a JSON input file. Compose a [round](skills/grill-form/assets/round.json) with Markdown, choices, notes, and previews in any order. Visuals get full-width rows. Existing `questions` files still work. Feedback separates final prototype settings from comment-time snapshots, and inline image references resolve to Fungi artifacts. See its [workflow](skills/grill-form/SKILL.md), [authoring guide](skills/grill-form/references/authoring.md), and [reusable visual examples](skills/grill-form/assets/examples.json).
 
-`icon-design` uses App Icons, ktnr's Dribbble shots, and Icon Museum as default references. It calls `visual-spikes` with four icon directions. For an individual installation, keep `icon-design`, `visual-spikes`, `grill-form`, `fungi`, and `fungi-ui` in sibling directories.
+`icon-design` uses App Icons, ktnr's Dribbble shots, and Icon Museum as default references. It calls `visual-grill` with four icon directions. For an individual installation, keep `icon-design`, `visual-grill`, `grill-form`, `fungi`, and `fungi-ui` in sibling directories.
 
 `screencap` is deprecated. Its skill, native app and source, completion helpers, tests, references, and earlier mockups are preserved in [archive/screencap](archive/screencap/README.md), outside the active plugin skills and default test suite.
 
